@@ -1,0 +1,52 @@
+# ── Python 编译缓存 ──────────────────────────────────────
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# ── 数据缓存（data_fetcher 本地缓存） ────────────────────
+cache/
+*.parquet
+*.feather
+*.h5
+*.hdf5
+
+# ── 回测输出图表 ──────────────────────────────────────────
+output/
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.svg
+
+# ── 日志文件 ──────────────────────────────────────────────
+logs/
+*.log
+
+# ── 环境 & 依赖 ───────────────────────────────────────────
+.env
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── IDE / 编辑器 ──────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Jupyter Notebook ──────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── 敏感配置（tushare token 等，切勿提交）────────────────
+secrets.py
+.secrets

@@ -1,0 +1,78 @@
+# Release Notes
+
+================================================================================
+## v1.0.0  —  2026-04-27
+================================================================================
+
+### 概述
+量化交易系统首次完整发布。涵盖数据获取、多策略回测、风控管理、基本面估值、
+可视化及模拟/实盘接口等完整功能链路。
+
+---
+
+### 新增模块
+
+#### 核心入口
+- `main.py` — 命令行主入口，支持 `--strategy / --symbol / --start / --end /
+  --source / --no-plot` 等参数覆盖
+- `config.py` — 全局参数中心，统一管理策略、风控、回测参数
+- `requirements.txt` — 完整依赖清单（numpy / pandas / yfinance / akshare /
+  matplotlib / pyarrow 等）
+
+#### 数据层 (`data/`)
+- `data_fetcher.py` — 多数据源适配（yfinance / akshare / tushare），支持本地
+  Parquet 缓存
+- `data_cleaner.py` — 数据清洗 & 技术因子计算（均线 / RSI / MACD / 布林带 /
+  ATR 等）
+
+#### 策略层 (`strategy/`)
+- `base_strategy.py` — 抽象基类，定义统一信号生成接口
+- `ma_strategy.py` — 单均线策略
+- `dual_ma_strategy.py` — 双均线策略（金叉 / 死叉）
+- `momentum_strategy.py` — 时间序列动量策略
+- `mean_reversion_strategy.py` — 均值回归策略（Z-score）
+- `grid_strategy.py` — 网格交易策略
+- `contrarian_strategy.py` — 左侧逆势加仓策略（VIX 动态分级）
+  - 四档阶梯建仓，底仓 50% + T 仓 50% 双仓结构
+  - VIX 分级动态调整加仓权重及止损阈值
+  - 循环止盈机制（上涨 20% 启动，每涨 4% 减半 T 仓）
+
+#### 回测层 (`backtest/`)
+- `backtest_engine.py` — 逐 Bar 推进回测引擎，集成完整风控，输出净值曲线及
+  绩效统计
+
+#### 风控层 (`risk/`)
+- `risk_manager.py` — 多模式仓位管理（固定比例 / ATR 波动率 / Kelly 公式）
+
+#### 基本面估值层 (`analysis/`)
+- `fundamental_valuation.py` — 三层基本面估值模型
+  - 层1：宏观事件扰动分析（降息 / 大选 / 财报日历史弹性量化）
+  - 层2：成长股折现估值（保守增速 DCF 与分析师目标价折现双模式）
+  - 层3：安全边际判断（>20% 低估 / 0~20% 合理 / <0 高估）
+- `run_valuation.py` — 估值模块独立运行入口
+- `README.md`（analysis）— 估值模块专项说明文档
+
+#### 可视化层 (`visualization/`)
+- `visualizer.py` — 净值曲线 / 最大回撤 / PnL 分布 / 绩效表格图表输出
+
+#### 经纪商接口层 (`broker/`)
+- `broker_interface.py` — PaperBroker（模拟盘）& LiveBroker（实盘骨架）
+
+#### 工具层 (`utils/`)
+- `logger.py` — 统一日志配置
+
+#### 测试
+- `_test_val.py` — 基本面估值模块快速验证脚本（NVDA 三场景测试）
+
+---
+
+### 文档
+- `README.md` — 完整使用说明，涵盖架构图、快速开始、命令行参数、各策略说明
+  及常见问题排查
+
+---
+
+### 备注
+- 缓存目录 `cache/`、图表输出目录 `output/`、日志目录 `logs/` 在首次运行时
+  自动创建
+- A 股数据需额外安装 `akshare`；实盘接口需自行对接券商 SDK
