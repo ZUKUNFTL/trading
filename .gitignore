@@ -1,0 +1,55 @@
+# 密钥文件（绝对不入库）
+.env
+
+# 自动生成的运行时文件
+state.json
+today.csv
+records/
+logs/
+contrarian_state.json
+contrarian_records/
+
+# 子目录运行时文件
+qqq_0dte/state.json
+qqq_0dte/today.csv
+qqq_0dte/records/
+contrarian/state.json
+contrarian/records/
+
+# strategy/ 运行时文件
+strategy/qqq_0dte/state.json
+strategy/qqq_0dte/today.csv
+strategy/qqq_0dte/records/
+strategy/contrarian/state.json
+strategy/contrarian/records/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# 虚拟环境
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# 临时文件
+*.tmp
+*.bak
+
+# excel 文件
+*.xlsx
